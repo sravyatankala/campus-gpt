@@ -26,7 +26,7 @@ body{background:#0f172a;min-height:100vh;display:flex;justify-content:center}
 <div class="app">
 <div class="header"><h1>Campus GPT 🎓</h1><p>Ask about timetable, syllabus, notes & exams</p></div>
 <div class="chat" id="chat">
-<div class="msg bot">Hi Sravya! 👋 Nenu Campus GPT. Timetable, Syllabus, Notes, Exams gurinchi adugu!</div>
+<div class="msg bot">Hi! I am Campus GPT. Ask me about Timetable, Syllabus, Notes and Exams!</div>
 </div>
 <div class="btns">
 <button onclick="ask('timetable')">📅 Timetable</button>
@@ -41,12 +41,12 @@ const chat=document.getElementById('chat');
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function reply(q){
 q=q.toLowerCase();
-if(q.includes('time')) return "📅 Timetable: Mon-Fri 9:30 AM - 4:30 PM. Lunch 12:30-1:30. Saturday half day!";
-if(q.includes('syllabus')) return "📚 Syllabus: HTML, CSS, JavaScript, Python, DBMS. Unit-wise notes ready ga unnayi!";
-if(q.includes('note')) return "📝 Notes: Nenu anni subjects ki notes istha. Ye subject kavali cheppu - HTML / Python / DBMS?";
-if(q.includes('exam')) return "📝 Exams: Mid exams next month! Previous papers + important questions nenu istha.";
-if(q.includes('hi')||q.includes('hello')) return "Hi! 👋 Ela unnav? Em help kavali?";
-return "Got it! 👍 Timetable / Syllabus / Notes / Exams gurinchi adugu, nenu cheptha!";
+if(q.includes('time')) return "Timetable: Monday to Friday 9:30 AM - 4:30 PM. Lunch 12:30 - 1:30. Saturday is half day!";
+if(q.includes('syllabus')) return "Syllabus: HTML, CSS, JavaScript, Python, DBMS. Unit-wise notes are ready!";
+if(q.includes('note')) return "Notes: I can provide notes for all subjects. Which subject do you need - HTML / Python / DBMS?";
+if(q.includes('exam')) return "Exams: Mid exams are next month! I can give you previous papers and important questions.";
+if(q.includes('hi')||q.includes('hello')) return "Hi! How are you? How can I help you?";
+return "Got it! Ask me about Timetable / Syllabus / Notes / Exams.";
 }
 function ask(t){add(t,'user');setTimeout(()=>add(reply(t),'bot'),400)}
 function send(){let v=document.getElementById('inp').value;if(!v) return;add(v,'user');document.getElementById('inp').value='';setTimeout(()=>add(reply(v),'bot'),400)}
