@@ -5,12 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campus GPT 🎓</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f172a;min-height:100vh;display:flex;justify-content:center;padding:15px}
-.app{width:100%;max-width:480px;background:white;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:92vh}
-.header{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;padding:18px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;background:#fff;display:flex;flex-direction:column;min-height:100vh}
+.header{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;padding:18px;text-align:center}
 .header h1{font-size:22px}
 .header p{font-size:13px;opacity:.9;margin-top:4px}
-.chat{flex:1;padding:15px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:10px}
+.chat{flex:1;padding:15px;overflow-y:auto;background:#f1f5f9;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5}
-.bot{background:white;border:
+.bot{background:#fff;border:1px solid #e2e8f0;align-self:flex-start}
+.user{background:#7c3aed;color:#fff;align-self:flex-end}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#fff}
+.btns button{padding:8px 12px;border-radius:20px;border:1px solid #7c3aed;background:#f5f3ff;color:#7c3aed;font-size:13px}
+.input{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e2e8f0}
+.input input{flex:1;padding:12px;border:1px solid #ddd;border-radius:25px;outline:none}
+.input button{background:#7c3aed;color:#fff;border:none;padding:12px 18px;border-radius:25px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header"><h1>Campus GPT 🎓</h1><p>Ask about timetable, syllabus, notes & exams</p></div>
+<div class="chat" id="chat">
+<div class="msg bot">Hi Sravya! 👋 Nenu Campus GPT. Timetable, Syllabus, Notes, Exams gurinchi adugu!</div>
+</div>
+<div class="btns">
+<button onclick="ask('timetable')">📅 Timetable</button>
+<button onclick="ask('syllabus')">📚 Syllabus</button>
+<button onclick="ask('notes')">📝 Notes</button>
+<button onclick="ask('exams')">📝 Exams</button>
+</div>
+<div class="input"><input id="inp" placeholder="Type here..."><button onclick="send()">Send</button></div>
+</div>
+<script>
+const chat=document.getElementById('chat');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function reply(q){
+q=q.toLowerCase();
+if(q.includes('time')) return "📅 Timetable: Mon-Fri 9:30 AM - 4:30 PM. Lunch 12:30-1:30. Saturday half day!";
+if(q.includes('syllabus')) return "📚 Syllabus: HTML, CSS, JavaScript, Python, DBMS. Unit-wise notes ready ga unnayi!";
+if(q.includes('note')) return "📝 Notes: Nenu anni subjects ki notes istha. Ye subject kavali cheppu - HTML / Python / DBMS?";
+if(q.includes('exam')) return "📝 Exams: Mid exams next month! Previous papers + important questions nenu istha.";
+if(q.includes('hi')||q.includes('hello')) return "Hi! 👋 Ela unnav? Em help kavali?";
+return "Got it! 👍 Timetable / Syllabus / Notes / Exams gurinchi adugu, nenu cheptha!";
+}
+function ask(t){add(t,'user');setTimeout(()=>add(reply(t),'bot'),400)}
+function send(){let v=document.getElementById('inp').value;if(!v) return;add(v,'user');document.getElementById('inp').value='';setTimeout(()=>add(reply(v),'bot'),400)}
+</script>
+</body>
+</html>
